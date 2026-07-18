@@ -1,0 +1,152 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docker Uzerinde Kali - Egitim Yolu</title>
+    <link rel="stylesheet" href="../css/doc.css">
+</head>
+<body>
+    <header class="doc-header">
+        <div class="doc-header-inner">
+            <a href="../index.html" class="doc-back">&larr; Ana Sayfaya Don</a>
+            <h1 class="doc-page-title">Docker Uzerinde Kali</h1>
+        </div>
+    </header>
+    <main class="doc-main">
+        <article class="doc-content prose">
+<a name="top"></a>
+<hr>
+<h1 align="center">Docker ile Kali Linux Kurulumu</h1>
+<p>Bu sayfada sanal bilgisayara veya gerçek bilgisayara Kali Linux kurmadan Docker yardımı ile nasıl Kali Linux kullanabileceğimizi göreceğiz.</p>
+<hr>
+<details> 
+  <summary><strong>İçindekiler(Contents)</strong></summary>
+  <p>
+<ol>
+<li><a href="[[ubuntu]]">Ubuntu ve Debian tabanlı sistemlerde Docker kurulumu</a></li>
+<li><a href="[[fedora]]">Fedora ve diğer rpm tabanlı sistemlerde Docker kurulumu</a></li>
+<li><a href="[[kali]]">Docker yardımıyla kali linux kurulumu</a></li>
+</ol>
+<p>  </p></p>
+<p></details></p>
+<hr>
+<h3>Ubuntu ve Debian tabanlı sistemlerde Docker Kurulumu <a name="ubuntu"></a></h3>
+<p>Ubuntu ve Ubuntu'dan türemiş dağıtımlar için (Kubuntu, Lubuntu, Kali, Mint, vs.) aşağıdaki adımlarla Docker kurulumunu yapabilirsiniz.</p>
+<p>Docker kurulumuna başlamadan önce sistem güncelleştirilmeli ve gerekli yardımcı programlar yüklenmeli. Bunun için aşağıdaki komutları yazmamız gerekiyor.</p>
+<pre class="cmd"><code>sudo apt-get update</code></pre>
+<pre class="cmd"><code>sudo apt-get -y install apt-transport-https ca-certificates curl software-properties-common</code></pre>
+<p>Güncellemenin ardından asıl ihtiyacımız olan Docker kurulumuna geçiyoruz. İlk olarak Docker GPG key sisteme eklenmeli.</p>
+<pre class="cmd"><code>curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -</code></pre>
+<p>Ardından Docker repository sisteme eklenmeli. Bu komutla <code>additional-repositories.list</code> dosyamıza gerekli repo'yu eklemiş oluyoruz.</p>
+<pre class="cmd"><code>sudo add-apt-repository &quot;deb [arch=amd64] https://download.docker.com/linux/ubuntu $(. /etc/os-release; echo &quot;$UBUNTU_CODENAME&quot;) stable&quot;</code></pre>
+<p>Kontrol etmek için aşağıdaki komutu kullanabilirsiniz.</p>
+<pre class="cmd"><code>cat /etc/apt/sources.list.d/additional-repositories.list</code></pre>
+<blockquote>
+<p>Daha önce ekledğiniz başka repo'lar varsa çıktısı sizde farklı olabilir. Siz sadece aşağıdaki satırın var olup olmadığını kontrol edebilirsiniz. Yine <code>bionic</code> kısmı sizde <code>focal</code> veya başka bir şey olabilir. Tamamen kullandığınız dağıtım ile ilgili.</p>
+</blockquote>
+<pre class="cmd"><code>deb [arch=amd64] https://download.docker.com/linux/ubuntu bionic stable</code></pre>
+<p>Gerekli repo eklendikten sonra bir kez daha güncelleme yapmamız gerekiyor.</p>
+<pre class="cmd"><code>sudo apt-get update</code></pre>
+<p>Artık gerçek Docker kurulumunu gerçekleştiriyoruz.</p>
+<pre class="cmd"><code>sudo apt-get -y  install docker-ce docker-compose</code></pre>
+<p>Son olarak mevcut kullanıcımızı <code>docker</code> grubuna eklememiz gerekiyor.</p>
+<pre class="cmd"><code>sudo usermod -aG docker $USER</code></pre>
+<p>Bu aşamaya kadar sorunsuz geldiyseniz şu komutu çalıştırarak kullanıcımızı komple kapatalım ve tekrardan giriş yapalım.</p>
+<pre class="cmd"><code>ps aux | grep -v grep | grep $USER | awk &#39;{print $2}&#39; | xargs sudo kill -9</code></pre>
+<p>Ve docker'i test edelim.</p>
+<pre class="cmd"><code>docker run --rm -it  --name test alpine:latest /bin/sh</code></pre>
+<p>Terminal ekranınızda aşağıdaki gibi bir görüntü varsa kurlum işlemi başarıyla tamamlanmış demektir.</p>
+<pre class="cmd"><code>/ # </code></pre>
+<p>Artık <code>exit</code> yazarak çıkıp Kali Linux adımlarına geçebilirsiniz.</p>
+<hr>
+<h3>(<a href="#top">▲</a>) Fedora ve diğer rpm tabanlı sistemlerde Docker kurulumu <a name="fedora"></a></h3>
+<p>Fedora ve diğer rpm tabanlı sistemlerde docker kurulumunu şu şekilde gerçekleştirebilirsiniz.</p>
+<p>Docker kurulumuna başlamadan önce sistem güncelleştirilmeli ve gerekli yardımcı programlar yüklenmeli. Bunun için aşağıdaki komutları yazmamız gerekiyor.</p>
+<pre class="cmd"><code>sudo dnf --refresh update</code></pre>
+<pre class="cmd"><code>sudo dnf install dnf-plugins-core</code></pre>
+<p>Güncellemenin ardından asıl ihtiyacımız olan Docker kurulumuna geçiyoruz. İlk olarak Docker repository sisteme eklenmeli.</p>
+<pre class="cmd"><code>sudo dnf config-manager --add-repo https://download.docker.com/linux/fedora/docker-ce.repo</code></pre>
+<p>Kontrol etmek için aşağıdaki komutu kullanabilirsiniz.</p>
+<pre class="cmd"><code>cat /etc/yum.repos.d/docker-ce.repo</code></pre>
+<p>Gerekli repo eklendikten sonra bir kez daha güncelleme yapmamız gerekiyor.</p>
+<pre class="cmd"><code>sudo dnf --refresh update</code></pre>
+<p>Artık gerçek Docker kurulumunu gerçekleştiriyoruz.</p>
+<pre class="cmd"><code>sudo dnf install docker-ce docker-ce-cli containerd.io</code></pre>
+<p>Son olarak mevcut kullanıcımızı <code>docker</code> grubuna eklememiz gerekiyor.</p>
+<pre class="cmd"><code>sudo usermod -aG docker $USER</code></pre>
+<p>Bu aşamaya kadar sorunsuz geldiyseniz şu komutu çalıştırarak kullanıcımızı komple kapatalım ve tekrardan giriş yapalım.</p>
+<pre class="cmd"><code>ps aux | grep -v grep | grep $USER | awk &#39;{print $2}&#39; | xargs sudo kill -9</code></pre>
+<p>Ve docker'i test edelim.</p>
+<pre class="cmd"><code>docker run --rm -it  --name test alpine:latest /bin/sh</code></pre>
+<p>Terminal ekranınızda aşağıdaki gibi bir görüntü varsa kurlum işlemi başarıyla tamamlanmış demektir.</p>
+<pre class="cmd"><code>/ # </code></pre>
+<p>Artık <code>exit</code> yazarak çıkıp Kali Linux adımlarına geçebilirsiniz.</p>
+<hr>
+<h4>(<a href="#top">▲</a>) Docker Yardımıyla Kali Linux Kurulumu <a name="kali"></a></h4>
+<p>İlk olarak gerekli image dosyasını kendi bilgisayarımıza çekmemiz gerekiyor.</p>
+<pre class="cmd"><code>sudo docker pull kalilinux/kali-rolling</code></pre>
+<p>Ardından image dosyasından bir container üreterek açıyoruz.</p>
+<pre class="cmd"><code>sudo docker run -ti kalilinux/kali-rolling /bin/bash</code></pre>
+<p>Karşımızda Kali'nin console ekranı gelmiş olması gerekiyor.</p>
+<pre class="cmd"><code>┌──(root💀a259e0cba864)-[/]</code></pre>
+<pre class="cmd"><code>└─#</code></pre>
+<p>Artık terminale ulaştığımıza göre bir temizlik yapabiliriz.</p>
+<pre class="cmd"><code>apt update</code></pre>
+<pre class="cmd"><code>apt dist-upgrade</code></pre>
+<pre class="cmd"><code>apt autoremove</code></pre>
+<pre class="cmd"><code>apt clear</code></pre>
+<p>Ev temizliğini yaptıktan sonra Kali'nin araçlarını kurmaya geçebiliriz.</p>
+<pre class="cmd"><code>apt install kali-linux-default</code></pre>
+<p>Bu komut ile standart araçlar yükleniyor. Son kurulumda yaklaşık 8 GB yükleme yaptı. Sabırla beklemeniz gerekiyor. Kurulum sırasında bazı araçlar için size soru soracak. Okuyup gerekli cevabı vermezseniz kurulum tamamlanmadan sizi beklemeye devam edecek. Sonra bu çalışmıyor demeyin :)</p>
+<p>Eğer daha küçük bir halini yüklemek isterseniz bu şekilde parça parça kurulum yapabilirsiniz.</p>
+<pre class="cmd"><code>apt install nmap wpscan netcat dirb nikto binwalk git arp-scan dns-utils</code></pre>
+<pre class="cmd"><code>apt install metasploit-framework</code></pre>
+<p><code>ifconfig</code>, <code>ping</code> ve diğer birkaç araç sistemde olmadığı için çalışmayacaktır. Eksiklerimizi tamamlayalım..</p>
+<pre class="cmd"><code>apt install net-tools</code></pre>
+<pre class="cmd"><code>apt install iputils-ping</code></pre>
+<p>Eksiklerimizi tamamladik. Şimdi bunu sabitleyelim.</p>
+<p>Docker'dan <code>exit</code> komutuyla çıkıp kendi terminalimize dönelim. Ardından aşağıdaki komutla son çalışan container id değerini öğrenelim.</p>
+<pre class="cmd"><code>sudo docker ps -a</code></pre>
+<p>Son olarak aşağıdaki komut ile kalıcı hale getirelim.</p>
+<pre class="cmd"><code>sudo docker commit &lt;CONTAINER ID&gt; LuNiZz-KALI</code></pre>
+<p>İstediğimiz zaman sabit volume'larla birlikte tekrar çalıştırmak için aşağıdaki komutu kullanabiliriz.</p>
+<pre class="cmd"><code>sudo docker run -ti --rm --mount src=kali-root,dst=/root --mount src=kali-postgres,dst=/var/lib/postgresql LuNiZz-KALI</code></pre>
+<p>Tüm işlemler bu kadar. Artık elimizde ne sanal ne gerçek bir Kali'miz var. Docker yardımıyla sistem özelliklerini sömürmeden çalışabilen Kali'mizi kendi ellerimizle hazırlamış olduk.</p>
+<p>Sürekli komut yazmaktan kurtulup işi biraz daha kolaylaştırmak için üstteki satırı alıp aşağıdaki gibi bir bash scriptine koyabilirsiniz.</p>
+<p>Ardından <code>chmod +x scriptinizinadi.sh</code> yaparsanız ve scripti <code>./scriptinizinadi.sh</code> şeklinde çalıştırırsanız sizi Kali'nin komut satırı karşılayacak.</p>
+<pre class="cmd"><code>#! /bin/bash</code></pre>
+<pre class="cmd"><code>sudo docker run -ti --rm --mount src=kali-root,dst=/root --mount src=kali-postgres,dst=/var/lib/postgresql LuNiZz-KALI</code></pre>
+<p>"Yok ben bununla da uğraşamam, her defasında bir de bu scriptin olduğu klasöre mi gitmem gerekiyor" diyorsanız Linux'un bir diğer nimeti olan <code>alias</code>'ları kullanabilirsiniz.</p>
+<pre class="cmd"><code>alias LuNiZz-KALI=&quot;sudo docker run -ti --rm --mount src=kali-root,dst=/root --mount src=kali-postgres,dst=/var/lib/postgresql LuNiZz-KALI&quot;</code></pre>
+<p>Bu komutla hızlıca alias tanımlayabilirsiniz ama terminali kapattığınızda bir daha kullanamazsınız. Kalıcı hale getirmek için mevcut shell'inizin config dosyasında güncelleme yapmanız gerekiyor.</p>
+<ul>
+<li>Bash – <code>~/.bashrc</code></li>
+<li>ZSH – <code>~/.zshrc</code></li>
+<li>Fish – <code>~/.config/fish/config.fish</code></li>
+</ul>
+<p>Sisteminizde yüklü herhangi bir editörle Bash, ZSH, Fish veya kullandığınız başka özel shell varsa onun shel dosyasını açın. Örneğin;</p>
+<pre class="cmd"><code>sudo xed ~/.bashrc</code></pre>
+<pre class="cmd"><code>sudo nano ~/.bashrc</code></pre>
+<pre class="cmd"><code>sudo vim ~/.bashrc</code></pre>
+<pre class="cmd"><code>sudo vi ~/.bashrc</code></pre>
+<pre class="cmd"><code>sudo gedit ~/.bashrc</code></pre>
+<p>Ardından hatırlaması kolay olması için dosyanın en altına aşağıdaki satırı ekleyin.</p>
+<pre class="cmd"><code># Sonradan Eklediğim Alias Tanımlamalarım</code></pre>
+<pre class="cmd"><code>alias LuNiZz-KALI=&quot;sudo docker run -ti --rm --mount src=kali-root,dst=/root --mount src=kali-postgres,dst=/var/lib/postgresql LuNiZz-KALI&quot;</code></pre>
+<p>Kaydedip çıktıktan sonra yine kullandığınız shell'e uygun şekilde güncellediğimiz config dosyasının shell tarafından okunmasını sağlamalıyız.</p>
+<pre class="cmd"><code>source ~/.bashrc</code></pre>
+<pre class="cmd"><code>source ~/.zshrc</code></pre>
+<pre class="cmd"><code>source ~/.config/fish/config.fish`</code></pre>
+<p>Komutları yazdığınız termianl'den başka eğer varsa açık tüm terminal'leri kapatıp tekrar açarsanız artık tek komutla hızlıca Kali'ye geçebileceksiniz. UUnutmayın! Kapatıp tekrar açmadığınız sekmelerde ve pencerelerde komut çalışmayacaktır.</p>
+<p>Kurulum sonrası Docker'ı daha kolay kullanmak ve her açılışta çalışmasını sağlamak için şu adrese bakabilirsiniz.</p>
+<p><a href="https://docs.docker.com/engine/install/linux-postinstall/" target="_blank" rel="noopener">https://docs.docker.com/engine/install/linux-postinstall/</a>  </p>
+<p><a href="https://github.com/LuNiZz/siber-guvenlik-sss">← Ana Sayfaya Dön</a></p>
+        </article>
+    </main>
+    <footer class="doc-footer">
+        <p>sirKAPTAN &middot; Egitim Yolu</p>
+    </footer>
+    <script src="../js/doc-page.js"></script>
+</body>
+</html>

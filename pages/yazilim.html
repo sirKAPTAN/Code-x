@@ -1,0 +1,145 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yazilim SSS - Egitim Yolu</title>
+    <link rel="stylesheet" href="../css/doc.css">
+</head>
+<body>
+    <header class="doc-header">
+        <div class="doc-header-inner">
+            <a href="../index.html" class="doc-back">&larr; Ana Sayfaya Don</a>
+            <h1 class="doc-page-title">Yazilim SSS</h1>
+        </div>
+    </header>
+    <main class="doc-main">
+        <article class="doc-content prose">
+<h3><a href="https://sss.lunizz.com">Ana Sayfaya Dön</a></h3>
+<h1>Yazılıma Yeni Başlayanlar İçin SSS</h1>
+<p>Yazılıma yeni başlamak heyecan verici (ve bazen korkutucu) bir yolculuk olabilir. Bu süreçte aklınıza birçok soru gelebilir. Bu metinde, yeni başlayanların aklına gelebilecek popüler soruları, <strong>günümüz teknolojisine (AI, Yeni Diller, Trendler)</strong> göre güncellenmiş cevapları bulabilirsiniz.</p>
+<blockquote>
+<p><strong>⚠️ Ufak Bir Not:</strong> Unutmadan, benim asıl mesleğim yazılım geliştiriciliği değil, Siber Güvenlik. O sebeple burada yanlış veya eksik gördüğünüz bir bilgi varsa, repoya bir <strong>Pull Request (PR)</strong> atıp düzeltirseniz topluluğa harika bir katkı sağlamış olursunuz!</p>
+</blockquote>
+<hr>
+<details>
+<summary><strong>📚 İçindekiler (Tıklayarak Git)</strong></summary>
+<ul>
+<li><a href="#1-yazılım-nedir">1. Yazılım ve Programlama Nedir?</a></li>
+<li><a href="#3-hangi-programlama-dilini-öğrenmeliyim">2. Hangi Dili Öğrenmeliyim? (2024-2025 Güncellemesi)</a></li>
+<li><a href="#3a-yapay-zeka-ai-kodlamayı-bitiriyor-mu-işsiz-mi-kalacağız">3. Yapay Zeka (AI) Kodlamayı Bitiriyor mu? (Endişeler)</a></li>
+<li><a href="#3b-cursor-copilot-ve-vibe-coding-nedir-nasıl-kullanmalıyım">4. Cursor, Copilot ve "Vibe Coding" Nedir?</a></li>
+<li><a href="#3c-neden-herkes-rust-ve-go-konuşuyor">5. Rust ve Go Neden Bu Kadar Popüler?</a></li>
+<li><a href="#4-programlama-öğrenmek-zor-mu">6. Öğrenme Süreci ve Zorluklar</a></li>
+<li><a href="#7-yazılım-geliştirmede-hangi-kariyer-fırsatları-var">7. Kariyer, Maaş ve Freelance</a></li>
+<li><a href="#21-yazılım-kategorileri-nelerdir">8. Teknik Terimler (Framework, SDLC, OOP vs.)</a></li>
+<li><a href="#yararlı-kaynaklar">9. Yararlı Kaynaklar</a></li>
+</ul>
+<p></details></p>
+<hr>
+<h3>1. Yazılım nedir?</h3>
+<p>Yazılım, bilgisayarlara ne yapmaları gerektiğini söyleyen talimatlar dizisidir. Bu talimatlar; metin, kod ve grafikler gibi farklı biçimlerde olabilir. Donanım "beden" ise, yazılım "ruh"tur.</p>
+<h3>2. Programlama nedir?</h3>
+<p>Programlama, bilgisayarlara talimatlar verme sanatıdır. Programcılar, insan diline yakın komutları (yüksek seviyeli diller) bilgisayarın anlayacağı dile (makine dili) çevirmek için çeşitli araçlar kullanırlar.</p>
+<h3>3. Hangi programlama dilini öğrenmeliyim?</h3>
+<p>Bu soru artık "Ne yapmak istiyorsun?" sorusuna daha sıkı bağlı. Güncel duruma göre:</p>
+<ul>
+<li><strong>Web (Frontend):</strong> HTML, CSS, JavaScript (ve TypeScript - artık standart haline geliyor).</li>
+<li><strong>Yapay Zeka & Veri Bilimi:</strong> Python (Tartışmasız kral).</li>
+<li><strong>Kurumsal & Mobil:</strong> Java, C# veya Kotlin/Swift.</li>
+<li><strong>Sistem Programlama & Yüksek Performans:</strong> Rust, C++, Go.</li>
+</ul>
+<h3>3a. Yapay Zeka (AI) kodlamayı bitiriyor mu? İşsiz mi kalacağız?</h3>
+<p><strong>Hayır, bitirmiyor ama değiştiriyor.</strong></p>
+<p>Eskiden "syntax" (kodun yazım kuralı) ezberlemek marifetti. Şimdi ise <strong>"Problem Çözmek"</strong> ve <strong>"Mimari Kurmak"</strong> marifet.</p>
+<p>AI (ChatGPT, Claude, Gemini), senin "Junior Yazılımcı" asistanın gibidir. Kodun amelelik kısmını (boilerplate) o yapar, sen ise <strong>orkestra şefi</strong> gibi onu yönetirsin. Yazılımcılık ölmüyor, "Prompt Engineering" yeteneğiyle birleşerek evriliyor. Kodu AI yazsa bile, o kodun güvenli, verimli ve doğru olup olmadığını anlamak için yine yazılım bilmen gerekiyor.</p>
+<h3>3b. Cursor, Copilot ve "Vibe Coding" nedir? Nasıl kullanmalıyım?</h3>
+<ul>
+<li><strong>GitHub Copilot:</strong> Kod yazarken sana satır veya fonksiyon öneren akıllı asistanın.</li>
+<li><strong>Cursor:</strong> Şu an dünyanın en popüler AI tabanlı kod editörü (VS Code fork'u). "Şurayı şöyle değiştir", "Bu hatayı düzelt" diyerek sohbet eder gibi kod yazmanı sağlar.</li>
+<li><strong>Vibe Coding:</strong> Andrej Karpathy'nin ortaya attığı bir terim. Kodu satır satır yazmak yerine, AI'a ne istediğini tarif ederek, akışta kalarak (vibe), hızlıca prototip çıkarma ve kodlama şeklidir.</li>
+</ul>
+<p><strong>Tavsiye:</strong> Yeni başlıyorsan, mantığı kavramadan her şeyi AI'a yazdırma. Önce "Nasıl çalışıyor?" diye sor, öğren, sonra AI'a yazdır.</p>
+<h3>3c. Neden herkes Rust ve Go konuşuyor?</h3>
+<ul>
+<li><strong>Rust:</strong> Bellek güvenliği (Memory Safety) sunan, C++ kadar hızlı ama ondan daha güvenli bir dil. Linux çekirdeğine bile girdi. Zor bir dildir ama öğrenirsen "elit" kategorisine girersin. Geleceğin sistem dili olarak görülüyor.</li>
+<li><strong>Go (Golang):</strong> Google'ın dili. Basit, hızlı ve özellikle Cloud/DevOps dünyasında (Docker, Kubernetes) standart haline geldi.</li>
+</ul>
+<h3>4. Programlama öğrenmek zor mu?</h3>
+<p>Programlama öğrenmek, sabır ve emek gerektiren bir süreçtir. Başta beyniniz yanabilir, bu normaldir. Ancak, internette (YouTube, FreeCodeCamp vb.) sayısız kaynak var. Modern araçlar (AI) öğrenme sürecini eskisine göre çok daha hızlandırdı. Takıldığın yeri artık ChatGPT'ye sorup anında cevap alabiliyorsun.</p>
+<h3>5. Programlama öğrenmek için ne kadar zamana ihtiyacım var?</h3>
+<p>Temel mantığı (değişkenler, döngüler, fonksiyonlar) kavramak 1-2 ay sürebilir. Ancak "Ben oldum" demek yıllar alır. Yazılımda öğrenme asla bitmez.</p>
+<h3>6. Yazılım geliştirme için hangi becerilere ihtiyacım var?</h3>
+<p>Problem çözme, analitik düşünme, araştırma yapma (Google/StackOverflow kullanma) ve artık <strong>AI araçlarını verimli kullanma (Prompting)</strong> becerisi. Ayrıca İngilizce... Lütfen İngilizceyi halledin.</p>
+<h3>7. Yazılım geliştirmede hangi kariyer fırsatları var?</h3>
+<p>Frontend, Backend, Full-stack, DevOps, Mobil Geliştirme, Veri Bilimci, AI Mühendisi, Siber Güvenlik Uzmanı, Oyun Geliştirici... Liste uzayıp gidiyor.</p>
+<h3>8. Yazılım geliştirici olarak ne kadar kazanabilirim?</h3>
+<p>Bu tamamen yetkinliğine ve çalıştığın pazara (Türkiye vs Global) bağlı. Dolar/Euro ile remote çalışma fırsatları sayesinde potansiyeli çok yüksektir. Ancak "kursu bitirdim hemen yüksek maaş" beklentisi gerçekçi değildir, tecrübe kazandıkça gelir artar.</p>
+<h3>9. Kendimi nasıl geliştirebilirim?</h3>
+<ul>
+<li><strong>Proje Yapın:</strong> Sadece video izlemeyin, kendi "To-Do List", "Hava Durumu" vb. uygulamalarınızı yapın.</li>
+<li><strong>GitHub Kullanın:</strong> Yaptığınız her şeyi GitHub'a yükleyin.</li>
+<li><strong>Open Source:</strong> Açık kaynak projelere katkı verin.</li>
+<li><strong>Topluluk:</strong> Discord sunucularına girin, insanlarla tanışın.</li>
+</ul>
+<h3>10. Hangi kaynaklardan yararlanabilirim?</h3>
+<p>En aşağıda kapsamlı bir liste verdim ama özetle: FreeCodeCamp, YouTube (Tutorials), Udemy, Coursera ve resmi dokümantasyonlar.</p>
+<h3>11. Hatalardan nasıl öğrenebilirim?</h3>
+<p>Hata (Bug) yapmaktan korkmayın. Yazılımcının hayatı hata çözmekle geçer. Hata mesajını kopyalayıp Google'a veya ChatGPT'ye yapıştırmak, çözümün yarısıdır.</p>
+<h3>12. Motivasyonumu nasıl koruyabilirim?</h3>
+<p>Büyük projeler yerine küçük, bitirebileceğiniz projeler yapın. "Bugün sadece bir buton yapacağım" demek bile ilerlemedir. Tükenmişlik (Burnout) yaşamamak için molalar verin.</p>
+<h3>13. Yazılım geliştirme stresli bir iş mi?</h3>
+<p>"Deadline" (teslim tarihi) baskısı ve çözülemeyen buglar stres yaratabilir. Ancak uzaktan çalışma imkanı ve yaratıcı tatmin, bu stresi dengeler.</p>
+<h3>14. Yazılım geliştirme için hangi araçlara ihtiyacım var?</h3>
+<ul>
+<li>Bir bilgisayar.</li>
+<li>Bir Kod Editörü (IDE): <strong>VS Code</strong> (veya <strong>Cursor</strong>).</li>
+<li><strong>Git:</strong> Versiyon kontrol sistemi (Mutlaka öğrenin!).</li>
+<li>İnternet tarayıcısı.</li>
+</ul>
+<h3>15. Yazılım geliştirmeyi nereden öğrenebilirim?</h3>
+<p>Online kurslar, Bootcamp'ler, Üniversite veya tamamen "Alaylı" (Self-taught) olarak kendi kendine. Diplomanın en az sorulduğu sektörlerden biridir; portföyün konuşur.</p>
+<h3>16. Yazılım geliştirmeye başlamak için ne kadar para gerekir?</h3>
+<p>Sıfır. İnternet bağlantın ve bir bilgisayarın varsa kaynakların %90'ı ücretsizdir.</p>
+<h3>17. Yazılım geliştirme için iyi bir bilgisayara ihtiyacım var mı?</h3>
+<p>Başlangıç için hayır. Tarayıcı açan herhangi bir laptop iş görür. İleride mobil uygulama (Android Studio/Xcode) veya Oyun (Unreal Engine) geliştirecekseniz güçlü donanım gerekir.</p>
+<h3>18. Kodları çalıştırmak için internet bağlantısına ihtiyacım var mı?</h3>
+<p>Kod yazmak ve çalıştırmak için hayır. Ama araştırma yapmak, kütüphane indirmek ve AI asistanları kullanmak için evet.</p>
+<h3>19. Yazılım geliştirmede uzmanlaşmam ne kadar sürer?</h3>
+<p>"Junior" seviyesine gelmek ortalama 6-12 ay sıkı çalışma gerektirir. "Senior" olmak ise yıllar süren tecrübe işidir.</p>
+<h3>20. Serbest (Freelance) yazılım geliştirici olarak nasıl iş bulabilirim?</h3>
+<p>Upwork, Fiverr, Bionluk gibi siteler başlangıçtır. Ancak en iyi işler <strong>Networking</strong> (çevre) ve <strong>GitHub/LinkedIn</strong> profilinizin güçlü olmasıyla gelir.</p>
+<h3>21. Yazılım kategorileri nelerdir?</h3>
+<ul>
+<li><strong>Sistem Yazılımı:</strong> İşletim sistemleri (Windows, Linux), driverlar.</li>
+<li><strong>Uygulama Yazılımı:</strong> Excel, Chrome, Spotify gibi son kullanıcı programları.</li>
+<li><strong>Gömülü Yazılım:</strong> Akıllı saatler, arabalar, buzdolapları içindeki yazılımlar.</li>
+<li><strong>Web/Mobil:</strong> Siteler ve telefon uygulamaları.</li>
+<li><strong>Yapay Zeka:</strong> Makine öğrenmesi modelleri.</li>
+</ul>
+<h3>22. Yazılım Geliştirme Yaşam Döngüsü (SDLC) nedir?</h3>
+<p>Yazılımın doğumundan ölümüne kadar geçen süreçtir: Planlama -> Analiz -> Tasarım -> Kodlama -> Test -> Bakım.</p>
+<h3>23. Framework ve Library arasındaki fark nedir?</h3>
+<ul>
+<li><strong>Library (Kütüphane):</strong> Sen onu çağırırsın. Çantandaki alet gibidir, ihtiyacın olunca çıkarır kullanırsın. (Örn: React, jQuery)</li>
+<li><strong>Framework (Çatı):</strong> O seni çağırır. Evin iskeleti gibidir, kuralları o koyar, sen odaları döşersin. (Örn: Angular, Django, Flutter)</li>
+</ul>
+<h3>24. Error handling (Hata Yönetimi) nedir?</h3>
+<p>Kullanıcı programı çökertmesin diye önlem almaktır. "Try-Catch" blokları ile "Hata olursa programı kapatma, kullanıcıya düzgün bir uyarı göster" demektir.</p>
+<h3>25. Interface, OOP ve Aspect-Oriented nedir? (Kısaca)</h3>
+<ul>
+<li><strong>OOP (Nesne Yönelimli):</strong> Dünyayı nesneler (Araba, İnsan, Kedi) olarak modellemektir. En yaygın yaklaşımdır.</li>
+<li><strong>Interface-based:</strong> Nesnenin "ne olduğu" ile değil "ne yapabildiği" ile ilgilenir.</li>
+<li><strong>Aspect-oriented:</strong> Loglama, güvenlik gibi uygulamanın her yerini kesen (cross-cutting) işleri ana koddan ayırmaktır.</li>
+</ul>
+<h2>Yararlı Kaynaklar</h2>
+<p>Linklerin, uzun ve genis halini, <a href="baglantilar-ve-bilgiler.html.html">ALTIN MADENI KAYNAK HAVUZU'nda bulabilirsiniz</a></p>
+<h3><a href="https://sss.lunizz.com">SSS ANA SAYFASINA DÖN</a></h3>
+        </article>
+    </main>
+    <footer class="doc-footer">
+        <p>sirKAPTAN &middot; Egitim Yolu</p>
+    </footer>
+    <script src="../js/doc-page.js"></script>
+</body>
+</html>

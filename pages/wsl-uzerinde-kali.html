@@ -1,0 +1,190 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WSL Uzerinde Kali - Egitim Yolu</title>
+    <link rel="stylesheet" href="../css/doc.css">
+</head>
+<body>
+    <header class="doc-header">
+        <div class="doc-header-inner">
+            <a href="../index.html" class="doc-back">&larr; Ana Sayfaya Don</a>
+            <h1 class="doc-page-title">WSL Uzerinde Kali</h1>
+        </div>
+    </header>
+    <main class="doc-main">
+        <article class="doc-content prose">
+<a name="top"></a>
+<hr>
+<h1 align="center">WSL'de Kali Kurulumu</h1>
+<p>Bu dosyada WSL'in aktifleştirilmesi ve WSL ile Kali kurmayı öğreneceğiz.</p>
+<p align="left" style="vertical-align: top;">
+  <img src="https://img.shields.io/badge/Windows-%3E=_10-royalblue.svg">
+<p></p></p>
+<p align="center">
+  <a href="#wsl">WSL'in Aktifleştirilmesi</a>
+<p>  &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;</p>
+  <a href="#kali">Kali'nin Kurulumu</a>
+<p>  &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;</p>
+  <a href="#kalidesktop">Kali'nin Masaüstü Kurulumu</a>
+<p>  &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;</p>
+  <a href="#extras">Ekstralar</a>
+<p></p></p>
+<br>
+<a name="wsl"></a>
+<h2>WSL'in Aktifleştirilmesi</h2>
+<ul>
+<li>İlk olarak Windows tuşuna basıp "Windows özelliklerini aç veya kapat" ya da Windowsunuz İngilizceyse "Turn Windows features on or off" şeklinde aratıp ilk sonuca tıklayın</li>
+</ul>
+<img src="https://i.ibb.co/99wtmv4/wsl0.png" alt="wsl0" border="0">
+<br>
+<ul>
+<li>Daha sonra gelen ekranda Linux için Windows Alt Sistemi kutusunu ve Sanal Makina Platformu kutusunu işaretleyin ve tamama tıklayın.</li>
+</ul>
+<img src="https://i.ibb.co/985D3DW/wsl1.png" alt="wsl1" border="0">
+<br>
+<ul>
+<li>Özellikler bilgisayara indikten sonra bilgisayarı yeniden başlatın ve <a href=https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64.msi>buraya</a> tıklayarak wsl2 kernelini indirip bilgisayarınıza kurun ve bilgisayarınızı tekrar yeniden başlatın.</li>
+</ul>
+<ul>
+<li>Bilgisayarınızı yeniden başlattıktan sonra powershelli yönetici olarak açıp aşağıdaki komutu yazun.</li>
+</ul>
+<blockquote>
+<p>```powershell</p>
+<p>wsl --set-default-version 2</p>
+<p>```</p>
+</blockquote>
+<ul>
+<li>Ve komut çalıştıktan sonra aşağıdaki komutu yazın.</li>
+</ul>
+<blockquote>
+<p>```powershell</p>
+<p>wsl --update</p>
+<p>```</p>
+</blockquote>
+<ul>
+<li>Eğer bir güncelleme yaparsa güncellenmenin tamamlanması için aşağıdaki komutu yazın.</li>
+</ul>
+<blockquote>
+<p>```powershell</p>
+<p>wsl --shutdown</p>
+<p>```</p>
+</blockquote>
+<br>
+<a name="kali"></a>
+<h2>Kali'nin Kurulumu</h2>
+<ul>
+<li>Micorosft Store'a girip Kali Linux diye aratın.</li>
+</ul>
+<img src="https://i.ibb.co/P5DMc5B/wsl2.png" alt="wsl2" border="0">
+<br>
+<ul>
+<li>Yukarıdaki uygulamayı bulup indirin.</li>
+</ul>
+<ul>
+<li>Uygulamayı indirip açtıktan sonra</li>
+</ul>
+<blockquote>
+<p>```bash</p>
+<p>Installing, this may take a few minutes...</p>
+<p>```</p>
+</blockquote>
+<p>yazısı ile karşılaşacaksınız ve işlem tamamlandıktan sonra sizden bir kullanıcı adı belirlemenizi isteyecek.</p>
+<p>Kullanıcı adınızı belirleyin ve daha sonra çıkan ekranda şifrenizi belirleyin.</p>
+<ul>
+<li>Bu işlemler bittikten sonra karşınıza kali terminali gelecek.</li>
+</ul>
+<ul>
+<li>Eğer Kali 0x80370102 hatasını verirse powershell'i yönetici olarak çalıştırıp aşağıdaki komutu yazın ve bilgisayarınızı yeniden başlatın. Sorununuz büyük ihtimalle çözülecektir.</li>
+</ul>
+<blockquote>
+<p>```powershell</p>
+<p>bcdedit /set hypervisorlaunchtype auto</p>
+<p>```</p>
+</blockquote>
+<br>
+<a name="kalidesktop"></a>
+<h2>Kali'ye Masaüstü Kurulumu</h2>
+<ul>
+<li>İlk olarak sistemi güncelleyelim.</li>
+</ul>
+<blockquote>
+<p>```bash</p>
+<p>sudo apt update</p>
+<p>sudo apt full-upgrade -y</p>
+<p>```</p>
+</blockquote>
+<ul>
+<li>Güncelleme bittikten sonra Win-Kex'i yani kali-win-kex paketini Kali'ye yükleyeceğiz.</li>
+</ul>
+<blockquote>
+<p>```bash</p>
+<p>sudo apt install kali-win-kex</p>
+<p>```</p>
+</blockquote>
+<ul>
+<li>Paket yüklenirken karşınıza "Configuring keyboard-configuration" ekranı gelecek.</li>
+</ul>
+<img src="https://i.ibb.co/6rKYdw5/wsl3.png" alt="wsl3" border="0">
+<ul>
+<li>Other'ı seçip daha sonra gelen ekranda Turkish gelene kadar aşağı ok tuşuna basıyoruz ve Turkish'i seçiyoruz.</li>
+</ul>
+<p>Gelen ekrandan tekrar Turkish'i seçiyoruz ve kurulum devam ediyor.</p>
+<ul>
+<li>Kurulum bittikten sonra terminal'e</li>
+</ul>
+<blockquote>
+<p>```bash</p>
+<p>kex</p>
+<p>```</p>
+</blockquote>
+<p>komutunu kullanarak kex'i çalıştırın.</p>
+<ul>
+<li>Şifre girmenizi isteyecek ve daha sonra "Would you like to enter a view-only password (y/n)? " yazısı çıkacak. n yazıp entera basın ve bu adımı atlayın. Daha sonra bağlantıyı yaparken aşağıdaki ekran gelecek oraya az önce belirlediğiniz şifreyi yazacaksınız.</li>
+</ul>
+<img src="https://i.ibb.co/fxGtxC6/wsl4.png" alt="wsl4" border="0">
+<ul>
+<li>Eğer hata alırsanız aşağıdaki komutları uygulayın:</li>
+</ul>
+<blockquote>
+<p>```bash</p>
+<p>sudo rm -rf /etc/.X11-unix</p>
+<p>vncserver</p>
+<p>```</p>
+</blockquote>
+<ul>
+<li>Daha sonra kex'i tekrar çalıştırmayı deneyin ve büyük olasılıkla sorununuz çözülmüş olacak.</li>
+</ul>
+<br>
+<a name="extras"></a>
+<h2>Ekstralar</h2>
+<p>1- WSL'deki Kali'de root hesabının default olarak şifresi yok ve değiştirmek için aşağıdaki adımları uygulayabilirsiniz.</p>
+<blockquote>
+<p>```bash</p>
+<p>sudo su</p>
+<p>passwd</p>
+<p>```</p>
+</blockquote>
+<p>2- WSL'deki Kali'de pentesting toolları kurulu olarak gelmiyor. Toolları kurmak için aşağıdaki komutu kullanabilirsiniz.</p>
+<blockquote>
+<p>```bash</p>
+<p>sudo apt install kali-linux-default</p>
+<p>sudo apt install kali-tweaks</p>
+<p>```</p>
+</blockquote>
+<p>Daha sonra kali tweaks menüsüne girip oradan sisteminizde olmayan başka toolları da seçerek indirebilirsiniz.</p>
+<p>3- Kali'yi root olarak kullanmayı seviyorsanız aşağıdaki komutu powershell'e yazarak kali açıldığında direk root hesabına giriş yapabilirsiniz</p>
+<blockquote>
+<p>```powershell</p>
+<p>kali config --default-user root</p>
+<p>```</p>
+</blockquote>
+        </article>
+    </main>
+    <footer class="doc-footer">
+        <p>sirKAPTAN &middot; Egitim Yolu</p>
+    </footer>
+    <script src="../js/doc-page.js"></script>
+</body>
+</html>

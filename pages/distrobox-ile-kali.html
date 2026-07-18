@@ -1,0 +1,112 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distrobox ile Kali - Egitim Yolu</title>
+    <link rel="stylesheet" href="../css/doc.css">
+</head>
+<body>
+    <header class="doc-header">
+        <div class="doc-header-inner">
+            <a href="../index.html" class="doc-back">&larr; Ana Sayfaya Don</a>
+            <h1 class="doc-page-title">Distrobox ile Kali</h1>
+        </div>
+    </header>
+    <main class="doc-main">
+        <article class="doc-content prose">
+<a name="top"></a>
+<hr>
+<h1 align="center">Distrobox ile ileri seviye Kali Linux Kurulumu</h1>
+<p>Bu sayfada <em>distrobox</em> kullanarak ileri seviye kali linux kurulumunu göreceğiz. Peki distrobox, docker kullanıyorsa neden bu uygulamayı kullanalım ki derseniz bu program çeşitli işlemleri otomatik hale getirdiği için pratiklik sağlıyor. Örneğin GUI kullanan programları açabilme, home dizininin bağlı olması gibi gibi. Bu araç sadece herhangi bir linux dağıtımında çalışır. Neyse kuruluma geçelim.</p>
+<hr>
+<ol>
+<li>Öncelikle <a href="docker-uzerinde-kali.html.html#top">buradaki</a> adresi takip ederek docker kurulumunu gerçekleştirin.</li>
+</ol>
+<br><br><br>
+<ol>
+<li>Şu komut ile distrobox'u ana makinenize kurun.</li>
+</ol>
+<pre><code>
+curl https://raw.githubusercontent.com/89luca89/distrobox/main/install | sh -s -- -p ~/.local/bin/
+</code></pre>
+<p>  - (İsteğe bağlı) Eğer distrobox'u root olarak kurmak isterseniz alttaki komutu uygulayın.</p>
+<pre><code>
+curl https://raw.githubusercontent.com/89luca89/distrobox/main/install | sudo sh
+</code></pre>
+<p><img src="https://user-images.githubusercontent.com/62564400/159499500-80bbb916-27f7-4819-a218-5c66aa86b534.png" alt="image" loading="lazy"></p>
+<br><br>
+<ol>
+<li>Distrobox kuruldu. Artık istediğimiz linux distrosunu docker ile kurabiliriz. Biz bu makalemizde kali kuracağız. Distrobox ile kali'yi kurmak için aşağıdaki komutu uygulayın.</li>
+</ol>
+<pre><code>
+distrobox-create --image kalilinux/kali-rolling:latest --name LuNiZzKali
+</code></pre>
+<p><img src="https://user-images.githubusercontent.com/62564400/159500095-b1989d9d-226e-4213-89dd-fda64190df79.png" alt="image" loading="lazy"></p>
+<br><br>
+<ol>
+<li>Kali kuruldu. Artık docker içine kurulan kali sistemine şu komut ile geçebiliriz</li>
+</ol>
+<pre><code>
+distrobox-enter LuNiZzKali
+</code></pre>
+<p>  - (İsteğe bağlı) tek komut ile geçmek isterseniz bunu aşağıdaki gibi alias yapabilirsiniz</p>
+<pre><code>
+alias openkali=&quot;distrobox-enter LuNiZzKali&quot;
+</code></pre>
+<p><img src="https://user-images.githubusercontent.com/62564400/159500811-69e07873-5385-4675-90d3-71b35e0d5cba.png" alt="image" loading="lazy"></p>
+<br><br>
+<ol>
+<li>Artık terminale ulaştığımıza göre bir temizlik yapabiliriz.</li>
+</ol>
+<pre><code>
+sudo apt update &amp;&amp; sudo apt upgrade &amp;&amp; sudo apt full-upgrade &amp;&amp; sudo apt dist-upgrade &amp;&amp; sudo apt autoremove &amp;&amp; dpkg -l | awk &#39;/^rc/ {print $2}&#39; | xargs sudo dpkg --purge
+</code></pre>
+<p><img src="https://user-images.githubusercontent.com/62564400/159501106-420603c5-e95c-453a-beb7-b305283eb117.png" alt="image" loading="lazy"></p>
+<br><br>
+<ol>
+<li>Ev temizliğini yaptıktan sonra Kali'nin araçlarını kurmaya geçebiliriz.</li>
+</ol>
+<pre><code>
+sudo apt install kali-linux-default
+</code></pre>
+<p>  - Bu komut ile standart araçlar yükleniyor. Son kurulumda yaklaşık 8 GB yükleme yaptı. Sabırla beklemeniz gerekiyor. Kurulum sırasında bazı araçlar için size soru soracak. Okuyup gerekli cevabı vermezseniz kurulum tamamlanmadan sizi beklemeye devam edecek. Sonra bu çalışmıyor demeyin :)</p>
+<p>  - Eğer daha küçük bir halini yüklemek isterseniz bu şekilde parça parça kurulum yapabilirsiniz.</p>
+<pre><code>
+sudo apt install nmap wpscan netcat dirb nikto binwalk git arp-scan dns-utils metasploit-framework
+</code></pre>
+<br><br>
+<ol>
+<li><code>ifconfig</code>, <code>ping</code> ve diğer birkaç araç sistemde olmadığı için çalışmayacaktır. Eksiklerimizi tamamlayalım..</li>
+</ol>
+<pre><code>
+sudo apt install net-tools iputils-ping
+</code></pre>
+<br><br>
+<ol>
+<li>Docker içinde kali kuruldu. Eğer terminale hakimseniz, biraz gezindiğinizde kendi dosyalarınızı görebilirsiniz. Eğer distrobox içinde sudo su yazarsanız, docker içindeki kali'nin root hesabına geçebilirsiniz.</li>
+</ol>
+<p><img src="https://user-images.githubusercontent.com/62564400/159501719-b2de7cf4-89a0-432e-a50c-8cb3686c6af2.png" alt="image" loading="lazy"></p>
+<br><br>
+<ol>
+<li>Artık her türlü programı başlatabilirsiniz.</li>
+</ol>
+<p><img src="https://user-images.githubusercontent.com/62564400/159503828-33a97899-0f4b-421a-90e6-b6357bd28b30.png" alt="image" loading="lazy"></p>
+<br><br>
+<ol>
+<li>Eğer GUI kullanan bir programı ana makinenize kısayol atamak isterseniz "ve tabii programın başlatma dosyası /usr/share/applications içinde varsa" şu komutu distrobox içinde uygulayın.</li>
+</ol>
+<pre><code>
+distrobox-export --app chromium
+</code></pre>
+<p><img src="https://user-images.githubusercontent.com/62564400/159504112-9b4e545f-7d19-4401-b0cd-c6afcd302a5f.png" alt="image" loading="lazy"></p>
+<br><br>
+<p>Distrobox'un ana sayfası : <a href="https://github.com/89luca89/distrobox" target="_blank" rel="noopener">https://github.com/89luca89/distrobox</a></p>
+        </article>
+    </main>
+    <footer class="doc-footer">
+        <p>sirKAPTAN &middot; Egitim Yolu</p>
+    </footer>
+    <script src="../js/doc-page.js"></script>
+</body>
+</html>
